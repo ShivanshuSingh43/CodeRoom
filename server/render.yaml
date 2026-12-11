@@ -1,0 +1,19 @@
+# Optional Render blueprint. Secrets (sync: false) are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: coderoom-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: CLIENT_URL, sync: false }      # your Vercel URL, e.g. https://coderoom.vercel.app
+      - { key: MONGODB_URI, sync: false }
+      - { key: JWT_SECRET, sync: false }
+      - { key: JUDGE0_URL, sync: false }
+      - { key: JUDGE0_AUTH_TOKEN, sync: false }
+      - { key: LIVEKIT_URL, sync: false }
+      - { key: LIVEKIT_API_KEY, sync: false }
+      - { key: LIVEKIT_API_SECRET, sync: false }

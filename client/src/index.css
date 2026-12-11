@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 98%;
+    --foreground: 225 20% 12%;
+    --card: 0 0% 100%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 10% 42%;
+    --border: 220 13% 86%;
+    --input: 220 13% 82%;
+    --primary: 239 74% 56%;
+    --primary-foreground: 0 0% 100%;
+    --danger: 0 72% 48%;
+    --success: 152 60% 34%;
+    --warn: 35 90% 38%;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 225 9% 8%;
+    --foreground: 220 14% 92%;
+    --card: 225 9% 11%;
+    --muted: 225 8% 15%;
+    --muted-foreground: 220 8% 62%;
+    --border: 225 7% 19%;
+    --input: 225 7% 22%;
+    --primary: 239 84% 70%;
+    --primary-foreground: 225 20% 8%;
+    --danger: 0 72% 62%;
+    --success: 152 55% 50%;
+    --warn: 38 92% 58%;
+    color-scheme: dark;
+  }
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-size: 14px; }
+  h1, h2, h3 {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+  ::selection { background: hsl(var(--primary) / 0.35); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--input)); border-radius: 8px; border: 2px solid hsl(var(--background)); }
+}
+
+.auth-dot-grid {
+  background-image: radial-gradient(hsl(var(--border) / 0.45) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.auth-radial-glow {
+  background: radial-gradient(circle at 22% 28%, hsl(var(--primary) / 0.1), transparent 58%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-stagger {
+    animation: auth-enter 350ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-motion-scope,
+  .auth-motion-scope * {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}
