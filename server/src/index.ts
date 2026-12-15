@@ -16,6 +16,21 @@ async function main() {
   await startLanguageRefresh();
 
   const app = express();
+  app.get("/", (_req, res) => {
+  res.json({
+    message: "CodeRoom API is running!",
+    status: "healthy",
+    environment: env.NODE_ENV
+  });
+});
+
+app.get("/health", (_req, res) => {
+  res.status(200).json({
+    status: "ok",
+    timestamp: new Date().toISOString()
+  });
+});
+
   if (env.isProduction) app.set("trust proxy", 1); // correct client IPs behind Render's proxy
   app.use(helmet());
   app.use(
